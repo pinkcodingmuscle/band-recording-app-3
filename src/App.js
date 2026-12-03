@@ -479,6 +479,11 @@ function App() {
           displayName: `${user.username}-${sessionId}`,
         });
       }
+    }).catch((err) => {
+      // Backend unreachable (down, wrong URL, or CORS) — show login instead of spinning forever
+      console.error('Session check failed:', err);
+      setLoginError('Cannot reach the server right now. Please try again shortly.');
+    }).finally(() => {
       setAuthLoading(false);
     });
   }, []);
